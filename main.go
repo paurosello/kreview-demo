@@ -26,6 +26,7 @@ func newMux(store *Store) *http.ServeMux {
 		}
 		writeJSON(w, http.StatusCreated, it)
 	})
+	mux.HandleFunc("POST /items/import", handleImport(store))
 	return mux
 }
 

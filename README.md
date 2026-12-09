@@ -18,6 +18,7 @@ curl -s localhost:8080/items
 |---|---|---|
 | `GET /items` | | all items, sorted by name |
 | `POST /items` | `{"name": "...", "quantity": 0}` | the stored item, `201` |
+| `POST /items/import` | CSV, one `name,quantity` per line | `{"imported": n}` |
 
 Names are unique and not empty; a quantity is never negative.
 
