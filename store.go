@@ -50,3 +50,17 @@ func (s *Store) List() []Item {
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
 }
+
+// Rename gives an item a new name, keeping its quantity.
+func (s *Store) Rename(oldName, newName string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	it, ok := s.items[oldName]
+	if !ok {
+		return errors.New("item not found")
+	}
+	delete(s.items, oldName)
+	it.Name = newName
+	s.items[newName] = it
+	return nil
+}
