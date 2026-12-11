@@ -50,3 +50,14 @@ func (s *Store) List() []Item {
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
 }
+
+// Restock adds n units to an existing item, for a delivery received.
+func (s *Store) Restock(name string, n int) error {
+	it, ok := s.items[name]
+	if !ok {
+		return errors.New("item not found")
+	}
+	it.Quantity += n
+	s.items[name] = it
+	return nil
+}
