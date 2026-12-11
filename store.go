@@ -50,3 +50,16 @@ func (s *Store) List() []Item {
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
 }
+
+// SetQuantity replaces an item's quantity after a stock count.
+func (s *Store) SetQuantity(name string, quantity int) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	it, ok := s.items[name]
+	if !ok {
+		return errors.New("item not found")
+	}
+	it.Quantity = quantity
+	s.items[name] = it
+	return nil
+}
