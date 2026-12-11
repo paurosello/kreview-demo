@@ -50,3 +50,16 @@ func (s *Store) List() []Item {
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
 }
+
+// Take removes n units of an item, for an order being shipped.
+func (s *Store) Take(name string, n int) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	it, ok := s.items[name]
+	if !ok {
+		return errors.New("item not found")
+	}
+	it.Quantity -= n
+	s.items[name] = it
+	return nil
+}
